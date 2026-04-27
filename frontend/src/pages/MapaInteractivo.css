@@ -1,0 +1,246 @@
+.mapa-principal {
+    height: calc(100vh - 60px);
+    display: flex;
+    flex-direction: column;
+}
+
+.mapa-contenedor {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    height: 100%;
+    gap: 0;
+}
+
+.panel-lateral {
+    background-color: var(--color-white);
+    border-right: 1px solid var(--color-gray);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 2px 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.panel-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--color-gray);
+    background-color: var(--color-gray-light);
+}
+
+.panel-header h2 {
+    font-size: 1.3rem;
+    color: var(--color-primary);
+}
+
+.filtros-section {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-bottom: 1px solid var(--color-gray);
+}
+
+.filtro-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filtro-grupo label {
+    font-weight: 600;
+    color: var(--color-text);
+    font-size: 0.85rem;
+}
+
+.filtro-grupo select,
+.filtro-grupo input {
+    padding: 8px 12px;
+    border: 1px solid var(--color-gray);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-family: inherit;
+}
+
+.filtro-grupo select:focus,
+.filtro-grupo input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+}
+
+.lotes-lista {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow: hidden;
+}
+
+.lotes-lista h3 {
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-bottom: 15px;
+}
+
+.lotes-scroll {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lote-item {
+    background-color: var(--color-gray-light);
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+}
+
+.lote-item:hover {
+    background-color: #E5E7EB;
+    border-left-color: var(--color-primary);
+    transform: translateX(4px);
+}
+
+.lote-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.lote-header h4 {
+    font-size: 0.95rem;
+    color: var(--color-text);
+    flex: 1;
+}
+
+.estado-badge {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.estado-badge.disponible {
+    background-color: #D1FAE5;
+    color: #065F46;
+}
+
+.estado-badge.reservado {
+    background-color: #FEF3C7;
+    color: #92400E;
+}
+
+.estado-badge.vendido {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.lote-ubicacion {
+    font-size: 0.8rem;
+    color: var(--color-gray-dark);
+    margin-bottom: 8px;
+}
+
+.lote-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+/* Mapa */
+.mapa-wrapper {
+    position: relative;
+    background-color: #E5E7EB;
+}
+
+.leaflet-container {
+    background: #F0F0F0 !important;
+}
+
+.popup-contenido {
+    font-family: inherit;
+    min-width: 200px;
+}
+
+.popup-contenido h4 {
+    margin-bottom: 8px;
+    color: var(--color-primary);
+}
+
+.popup-contenido p {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.popup-link {
+    display: inline-block;
+    margin-top: 10px;
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+    font-size: 0.9rem;
+}
+
+/* Leyenda */
+.leyenda-mapa {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-gray);
+    border-radius: 8px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.leyenda-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--color-text);
+}
+
+.leyenda-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .mapa-contenedor {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .panel-lateral {
+        border-right: none;
+        border-bottom: 1px solid var(--color-gray);
+        max-height: 300px;
+    }
+
+    .lotes-lista {
+        max-height: 200px;
+    }
+
+    .leyenda-mapa {
+        bottom: 10px;
+        right: 10px;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 15px;
+    }
+}
